@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
 import Link from "next/link";
+import { Separator } from "@/components/ui/separator";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero");
@@ -44,6 +45,17 @@ export default function Home() {
           <RecommendationForm />
         </div>
       </section>
+      
+      <footer className="w-full mt-auto bg-background">
+        <div className="container mx-auto py-6 px-4 md:px-6">
+          <Separator className="mb-4" />
+          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
+              <p>&copy; {new Date().getFullYear()} Torque Talk. Todos los derechos reservados.</p>
+              <Link href="/admin" className="hover:text-primary transition-colors">Admin</Link>
+          </div>
+        </div>
+      </footer>
+
     </div>
   );
 }
