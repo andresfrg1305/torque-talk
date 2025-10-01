@@ -2,15 +2,16 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Allow public read access to motorcycles
     match /motorcycles/{motorcycleId} {
       allow read: if true;
-      allow write: if false; // Solo el servidor debe escribir aquí
+      allow write: if false; // Should only be written from server-side/admin
     }
 
+    // Allow anyone to create (send) a message, but not read, update, or delete
     match /messages/{messageId} {
-      allow read: if false; // Nadie puede leer los mensajes
-      allow create: if true; // Cualquiera puede crear un mensaje
-      allow update, delete: if false; // Nadie puede actualizar o borrar
+      allow read, update, delete: if false;
+      allow create: if true;
     }
   }
 }
