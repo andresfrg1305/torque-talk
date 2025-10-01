@@ -7,15 +7,6 @@ import { invalidateMotorcycleCache } from '@/lib/motorcycles';
 
 export async function seedDatabase() {
   try {
-    const motorcyclesCollection = collection(db, 'motorcycles');
-
-    // Comprobar si la colección ya tiene datos
-    const snapshot = await getDocs(query(motorcyclesCollection, limit(1)));
-    if (!snapshot.empty) {
-      console.log('La base de datos ya contiene datos. No se realizará la siembra.');
-      return { success: false, message: 'La base de datos ya tiene motocicletas.' };
-    }
-
     const batch = writeBatch(db);
 
     motorcyclesSeedData.forEach((bike) => {
