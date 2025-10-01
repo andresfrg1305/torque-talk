@@ -2,7 +2,7 @@
 
 import { db } from '@/lib/firebase';
 import { motorcyclesSeedData } from '@/lib/seed-data';
-import { collection, writeBatch, getDocs, query, limit } from 'firebase/firestore';
+import { collection, writeBatch, getDocs, query, limit, doc } from 'firebase/firestore';
 import { invalidateMotorcycleCache } from '@/lib/motorcycles';
 
 export async function seedDatabase() {
@@ -20,7 +20,7 @@ export async function seedDatabase() {
 
     motorcyclesSeedData.forEach((bike) => {
       // Firestore generará un ID de documento automáticamente
-      const docRef = collection(db, 'motorcycles').doc(); 
+      const docRef = doc(collection(db, 'motorcycles')); 
       batch.set(docRef, bike);
     });
 
