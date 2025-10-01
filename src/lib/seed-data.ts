@@ -113,7 +113,6 @@ export const motorcyclesSeedData: Omit<Motorcycle, 'id'>[] = [
     description:
       'El "Halcón Peregrino" es una leyenda de la velocidad y la potencia. La última generación de la Hayabusa combina su icónica silueta aerodinámica con la más avanzada electrónica para ofrecer un rendimiento estratosférico con mayor control.',
   },
-implements seedDatabase function
   {
     make: 'KTM',
     model: '1290 Super Duke R Evo',
