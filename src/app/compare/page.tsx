@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { motorcycles } from "@/lib/motorcycles";
+import { getMotorcycles } from "@/lib/motorcycles";
 import { ComparisonTable } from "@/components/comparison-table";
 import Loading from "./loading";
 import Link from "next/link";
@@ -11,7 +11,7 @@ export const metadata = {
   description: "Compara dos modelos de motocicleta lado a lado.",
 };
 
-export default function ComparePage({
+export default async function ComparePage({
   searchParams,
 }: {
   searchParams: { [key: string]: string | string[] | undefined };
@@ -30,7 +30,8 @@ export default function ComparePage({
         </div>
     );
   }
-
+  
+  const motorcycles = await getMotorcycles();
   const bike1 = motorcycles.find((m) => m.id === bike1Id);
   const bike2 = motorcycles.find((m) => m.id === bike2Id);
 

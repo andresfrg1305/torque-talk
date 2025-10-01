@@ -1,12 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, useFormState } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Loader2, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { recommendMotorcycles } from "@/ai/flows/ai-powered-recommendations";
+import { recommendMotorcycles as recommendMotorcyclesFlow } from "@/ai/flows/ai-powered-recommendations";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -26,11 +26,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { motorcycles } from "@/lib/motorcycles";
 import type { Motorcycle } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { getMotorcycles } from "@/lib/motorcycles";
 
 const formSchema = z.object({
   ridingStyle: z.string().min(1, { message: "Por favor selecciona un estilo de conducción." }),
@@ -49,7 +49,16 @@ type Recommendation = {
 export function RecommendationForm() {
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [motorcycles, setMotorcycles] = useState<Motorcycle[]>([]);
   const { toast } = useToast();
+
+  useEffect(() => {
+    async function loadMotorcycles() {
+      const bikes = await getMotorcycles();
+      setMotorcycles(bikes);
+    }
+    loadMotorcycles();
+  }, [])
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -65,7 +74,7 @@ export function RecommendationForm() {
     setRecommendations([]);
 
     try {
-      const result = await recommendMotorcycles(values);
+      const result = await recommendMotorcyclesFlow(values);
       const recommendedModels = result.recommendations.map(recString => {
         // AI might return "Make Model" or just "Model"
         const found = motorcycles.find(m => recString.includes(m.model));
@@ -178,7 +187,7 @@ export function RecommendationForm() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isLoading} className="w-full md:w-auto">
+              <Button type="submit" disabled={isLoading || motorcycles.length === 0} className="w-full md:w-auto">
                 {isLoading ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : (

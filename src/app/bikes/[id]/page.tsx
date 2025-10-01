@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { motorcycles } from "@/lib/motorcycles";
+import { getMotorcycles } from "@/lib/motorcycles";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,12 +10,14 @@ import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Flame, Gauge, Scaling, Weight } from "lucide-react";
 
 export async function generateStaticParams() {
+  const motorcycles = await getMotorcycles();
   return motorcycles.map((bike) => ({
     id: bike.id,
   }));
 }
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
+  const motorcycles = await getMotorcycles();
   const bike = motorcycles.find((m) => m.id === params.id);
 
   if (!bike) {
@@ -37,7 +39,8 @@ const specIcons = {
     seat_height_mm: <Scaling className="h-5 w-5 text-primary" />,
 };
 
-export default function BikeDetailPage({ params }: { params: { id: string } }) {
+export default async function BikeDetailPage({ params }: { params: { id: string } }) {
+  const motorcycles = await getMotorcycles();
   const bike = motorcycles.find((m) => m.id === params.id);
 
   if (!bike) {

@@ -1,4 +1,4 @@
-import { motorcycles } from "@/lib/motorcycles";
+import { getMotorcycles } from "@/lib/motorcycles";
 import { BikeSearchAndList } from "@/components/bike-search-and-list";
 
 export const metadata = {
@@ -6,8 +6,8 @@ export const metadata = {
   description: "Busca, filtra y compara modelos de motocicletas.",
 };
 
-export default function BikesPage() {
-  const allBikes = motorcycles;
+export default async function BikesPage() {
+  const allBikes = await getMotorcycles();
 
   return (
     <div>

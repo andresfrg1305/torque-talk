@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import type { Motorcycle } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -8,6 +8,7 @@ import { Slider } from "@/components/ui/slider";
 import { BikeCard } from "@/components/bike-card";
 import { CompareBar } from "@/components/compare-bar";
 import { Search } from "lucide-react";
+import { CompareProvider, useCompare } from "@/context/compare-context";
 
 interface BikeSearchAndListProps {
   bikes: Motorcycle[];
@@ -15,31 +16,44 @@ interface BikeSearchAndListProps {
 
 const bikeTypes = ["Todas", "Deportiva", "Cruiser", "Aventura", "Naked", "Turismo"];
 
-export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [typeFilter, setTypeFilter] = useState("Todas");
-  const [yearFilter, setYearFilter] = useState<[number]>([2023]);
-  const [engineSizeFilter, setEngineSizeFilter] = useState<[number]>([1500]);
+function BikeList({ bikes }: { bikes: Motorcycle[] }) {
+    const { setMotorcycles } = useCompare();
 
-  const maxYear = Math.max(...bikes.map(b => b.year), new Date().getFullYear());
-  const minYear = Math.min(...bikes.map(b => b.year));
-  const maxEngine = Math.max(...bikes.map(b => b.engine_size));
-  const minEngine = Math.min(...bikes.map(b => b.engine_size));
+    useEffect(() => {
+        setMotorcycles(bikes);
+    }, [bikes, setMotorcycles]);
 
-  const filteredBikes = useMemo(() => {
-    return bikes.filter((bike) => {
-      const searchTermMatch =
-        bike.make.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        bike.model.toLowerCase().includes(searchTerm.toLowerCase());
-      const typeMatch = typeFilter === "Todas" || bike.type === typeFilter;
-      const yearMatch = bike.year <= yearFilter[0];
-      const engineMatch = bike.engine_size <= engineSizeFilter[0];
+    const [searchTerm, setSearchTerm] = useState("");
+    const [typeFilter, setTypeFilter] = useState("Todas");
+    const [yearFilter, setYearFilter] = useState<[number]>([new Date().getFullYear()]);
+    const [engineSizeFilter, setEngineSizeFilter] = useState<[number]>([2000]);
 
-      return searchTermMatch && typeMatch && yearMatch && engineMatch;
-    });
-  }, [bikes, searchTerm, typeFilter, yearFilter, engineSizeFilter]);
+    const maxYear = Math.max(...bikes.map(b => b.year), new Date().getFullYear());
+    const minYear = Math.min(...bikes.map(b => b.year));
+    const maxEngine = Math.max(...bikes.map(b => b.engine_size));
+    const minEngine = Math.min(...bikes.map(b => b.engine_size));
+    
+    useEffect(() => {
+        if(bikes.length > 0) {
+            setYearFilter([maxYear]);
+            setEngineSizeFilter([maxEngine]);
+        }
+    }, [bikes, maxYear, maxEngine]);
 
-  return (
+    const filteredBikes = useMemo(() => {
+        return bikes.filter((bike) => {
+        const searchTermMatch =
+            bike.make.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            bike.model.toLowerCase().includes(searchTerm.toLowerCase());
+        const typeMatch = typeFilter === "Todas" || bike.type === typeFilter;
+        const yearMatch = bike.year <= yearFilter[0];
+        const engineMatch = bike.engine_size <= engineSizeFilter[0];
+
+        return searchTermMatch && typeMatch && yearMatch && engineMatch;
+        });
+    }, [bikes, searchTerm, typeFilter, yearFilter, engineSizeFilter]);
+    
+    return (
     <>
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8 p-6 rounded-lg border bg-card text-card-foreground shadow-sm">
@@ -77,7 +91,7 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
                 max={maxYear}
                 step={1}
                 value={yearFilter}
-                onValueChange={setYearFilter}
+                onValueChange={(value) => setYearFilter(value as [number])}
               />
             </div>
             <div className="lg:col-span-2">
@@ -87,7 +101,7 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
                 max={maxEngine}
                 step={50}
                 value={engineSizeFilter}
-                onValueChange={setEngineSizeFilter}
+                onValueChange={(value) => setEngineSizeFilter(value as [number])}
               />
             </div>
           </div>
@@ -102,11 +116,20 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
         ) : (
           <div className="text-center py-16">
             <h2 className="text-2xl font-semibold mb-2">No se encontraron resultados</h2>
-            <p className="text-muted-foreground">Intenta ajustar tus filtros de búsqueda.</p>
+            <p className="text-muted-foreground">Intenta ajustar tus filtros de búsqueda o espera a que carguen los datos.</p>
           </div>
         )}
       </div>
       <CompareBar />
     </>
-  );
+  )
+}
+
+
+export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
+  return (
+    <CompareProvider>
+      <BikeList bikes={bikes} />
+    </CompareProvider>
+  )
 }

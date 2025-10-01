@@ -1,164 +1,23 @@
 import type { Motorcycle } from '@/lib/types';
+import { db } from '@/lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 
-export const motorcycles: Motorcycle[] = [
-  {
-    id: 'ducati-panigale-v4',
-    make: 'Ducati',
-    model: 'Panigale V4',
-    year: 2023,
-    engine_size: 1103,
-    type: 'Deportiva',
-    specs: {
-      power_hp: 215,
-      torque_nm: 123,
-      weight_kg: 175,
-      seat_height_mm: 850,
-    },
-    image_ids: ['panigale1', 'panigale2', 'panigale3'],
-    description: 'La Panigale V4 es la esencia del motociclismo deportivo, una moto que representa la cima del rendimiento y el diseño, nacida del ADN de carreras de Ducati.',
-  },
-  {
-    id: 'harley-davidson-fat-boy',
-    make: 'Harley-Davidson',
-    model: 'Fat Boy 114',
-    year: 2023,
-    engine_size: 1868,
-    type: 'Cruiser',
-    specs: {
-      power_hp: 94,
-      torque_nm: 155,
-      weight_kg: 317,
-      seat_height_mm: 675,
-    },
-    image_ids: ['fatboy1', 'fatboy2', 'fatboy3'],
-    description: 'El icono original de las custom "gordas", ahora con acabados en cromo brillante. La Fat Boy 114 es una apisonadora que domina la carretera.',
-  },
-  {
-    id: 'bmw-r1250gs-adventure',
-    make: 'BMW',
-    model: 'R 1250 GS Adventure',
-    year: 2023,
-    engine_size: 1254,
-    type: 'Aventura',
-    specs: {
-      power_hp: 136,
-      torque_nm: 143,
-      weight_kg: 268,
-      seat_height_mm: 890,
-    },
-    image_ids: ['gs1', 'gs2', 'gs3'],
-    description: 'La reina de las enduro de turismo. Está hecha para rutas intransitables, condiciones adversas y los destinos más remotos. El hogar está donde termina el camino.',
-  },
-  {
-    id: 'kawasaki-z900',
-    make: 'Kawasaki',
-    model: 'Z900',
-    year: 2023,
-    engine_size: 948,
-    type: 'Naked',
-    specs: {
-      power_hp: 125,
-      torque_nm: 98,
-      weight_kg: 212,
-      seat_height_mm: 820,
-    },
-    image_ids: ['z900_1', 'z900_2', 'z900_3'],
-    description: 'La Z900 cuenta con un motor de cuatro cilindros en línea y 948cc con refrigeración líquida, con un equilibrio sublime de potencia y manejo en un paquete minimalista y agresivo.',
-  },
-  {
-    id: 'honda-gold-wing',
-    make: 'Honda',
-    model: 'Gold Wing Tour',
-    year: 2023,
-    engine_size: 1833,
-    type: 'Turismo',
-    specs: {
-      power_hp: 125,
-      torque_nm: 170,
-      weight_kg: 385,
-      seat_height_mm: 745,
-    },
-    image_ids: ['goldwing1', 'goldwing2', 'goldwing3'],
-    description: 'La Honda Gold Wing es el estándar de oro de las motos de turismo, ofreciendo un confort, tecnología y un motor de seis cilindros plano, suave y potente sin igual.',
-  },
-  {
-    id: 'yamaha-mt07',
-    make: 'Yamaha',
-    model: 'MT-07',
-    year: 2023,
-    engine_size: 689,
-    type: 'Naked',
-    specs: {
-      power_hp: 73,
-      torque_nm: 67,
-      weight_kg: 184,
-      seat_height_mm: 805,
-    },
-    image_ids: ['mt07_1', 'mt07_2', 'mt07_3'],
-    description: 'Con su característico y potente motor CP2, un chasis compacto y ágil y una versatilidad excepcional, no es de extrañar que la MT-07 sea un éxito de ventas.',
-  },
-  {
-    id: 'suzuki-hayabusa',
-    make: 'Suzuki',
-    model: 'Hayabusa',
-    year: 2023,
-    engine_size: 1340,
-    type: 'Deportiva',
-    specs: {
-      power_hp: 188,
-      torque_nm: 150,
-      weight_kg: 264,
-      seat_height_mm: 800,
-    },
-    image_ids: ['hayabusa1', 'hayabusa2', 'hayabusa3'],
-    description: 'La Suzuki Hayabusa es una superbike definitiva, famosa por su rendimiento musculoso y su estilo aerodinámico. Sigue siendo un icono de velocidad y potencia.',
-  },
-  {
-    id: 'ktm-1290-super-duke-r',
-    make: 'KTM',
-    model: '1290 Super Duke R Evo',
-    year: 2023,
-    engine_size: 1301,
-    type: 'Naked',
-    specs: {
-      power_hp: 180,
-      torque_nm: 140,
-      weight_kg: 191,
-      seat_height_mm: 835,
-    },
-    image_ids: ['superduke1', 'superduke2', 'superduke3'],
-    description: 'Conocida como "La Bestia", la KTM 1290 Super Duke R Evo ofrece una potencia bruta e indomable con una precisión excepcional y tecnología de suspensión semiactiva.',
-  },
-  {
-    id: 'triumph-bonneville-t120',
-    make: 'Triumph',
-    model: 'Bonneville T120',
-    year: 2023,
-    engine_size: 1200,
-    type: 'Cruiser',
-    specs: {
-      power_hp: 79,
-      torque_nm: 105,
-      weight_kg: 236,
-      seat_height_mm: 790,
-    },
-    image_ids: ['bonneville1', 'bonneville2', 'bonneville3'],
-    description: 'El icono definitivo de la motocicleta británica, la Bonneville T120 combina un estilo atemporal con un rendimiento y manejo modernos.',
-  },
-  {
-    id: 'aprilia-rsv4-factory',
-    make: 'Aprilia',
-    model: 'RSV4 Factory',
-    year: 2023,
-    engine_size: 1099,
-    type: 'Deportiva',
-    specs: {
-      power_hp: 217,
-      torque_nm: 125,
-      weight_kg: 177,
-      seat_height_mm: 845,
-    },
-    image_ids: ['rsv4_1', 'rsv4_2', 'rsv4_3'],
-    description: 'Nacida en la pista y construida para la carretera, la RSV4 Factory es una obra maestra de superbike, que ofrece un rendimiento sin igual y una electrónica de vanguardia.',
-  },
-];
+export async function getMotorcycles(): Promise<Motorcycle[]> {
+  const motorcyclesCol = collection(db, 'motorcycles');
+  const motorcycleSnapshot = await getDocs(motorcyclesCol);
+  const motorcycleList = motorcycleSnapshot.docs.map(doc => {
+    const data = doc.data();
+    return {
+      id: doc.id,
+      make: data.make,
+      model: data.model,
+      year: data.year,
+      engine_size: data.engine_size,
+      type: data.type,
+      specs: data.specs,
+      image_ids: data.image_ids,
+      description: data.description,
+    } as Motorcycle;
+  });
+  return motorcycleList;
+}

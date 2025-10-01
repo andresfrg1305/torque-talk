@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { X, GitCompareArrows } from "lucide-react";
 import { useCompare } from "@/context/compare-context";
-import { motorcycles } from "@/lib/motorcycles";
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
 
 export function CompareBar() {
-  const { compareList, removeFromCompare, clearCompare } = useCompare();
+  const { compareList, removeFromCompare, clearCompare, motorcycles } = useCompare();
 
   if (compareList.length === 0) {
     return null;
