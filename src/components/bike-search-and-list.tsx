@@ -1,0 +1,112 @@
+"use client";
+
+import { useState, useMemo } from "react";
+import type { Motorcycle } from "@/lib/types";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { BikeCard } from "@/components/bike-card";
+import { CompareBar } from "@/components/compare-bar";
+import { Search } from "lucide-react";
+
+interface BikeSearchAndListProps {
+  bikes: Motorcycle[];
+}
+
+const bikeTypes = ["All", "Sport", "Cruiser", "Adventure", "Naked", "Touring"];
+
+export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [typeFilter, setTypeFilter] = useState("All");
+  const [yearFilter, setYearFilter] = useState<[number]>([2023]);
+  const [engineSizeFilter, setEngineSizeFilter] = useState<[number]>([1500]);
+
+  const maxYear = Math.max(...bikes.map(b => b.year), new Date().getFullYear());
+  const minYear = Math.min(...bikes.map(b => b.year));
+  const maxEngine = Math.max(...bikes.map(b => b.engine_size));
+  const minEngine = Math.min(...bikes.map(b => b.engine_size));
+
+  const filteredBikes = useMemo(() => {
+    return bikes.filter((bike) => {
+      const searchTermMatch =
+        bike.make.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        bike.model.toLowerCase().includes(searchTerm.toLowerCase());
+      const typeMatch = typeFilter === "All" || bike.type === typeFilter;
+      const yearMatch = bike.year <= yearFilter[0];
+      const engineMatch = bike.engine_size <= engineSizeFilter[0];
+
+      return searchTermMatch && typeMatch && yearMatch && engineMatch;
+    });
+  }, [bikes, searchTerm, typeFilter, yearFilter, engineSizeFilter]);
+
+  return (
+    <>
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8 p-6 rounded-lg border bg-card text-card-foreground shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+            <div className="lg:col-span-2">
+              <label htmlFor="search" className="block text-sm font-medium mb-2">Search Model or Make</label>
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="search"
+                  placeholder="e.g., Panigale V4..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="type" className="block text-sm font-medium mb-2">Type</label>
+              <Select value={typeFilter} onValueChange={setTypeFilter}>
+                <SelectTrigger id="type">
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {bikeTypes.map(type => (
+                    <SelectItem key={type} value={type}>{type}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Max Year: {yearFilter[0]}</label>
+              <Slider
+                min={minYear}
+                max={maxYear}
+                step={1}
+                value={yearFilter}
+                onValueChange={setYearFilter}
+              />
+            </div>
+            <div className="lg:col-span-2">
+              <label className="block text-sm font-medium mb-2">Max Engine Size: {engineSizeFilter[0]}cc</label>
+              <Slider
+                min={minEngine}
+                max={maxEngine}
+                step={50}
+                value={engineSizeFilter}
+                onValueChange={setEngineSizeFilter}
+              />
+            </div>
+          </div>
+        </div>
+
+        {filteredBikes.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-24">
+            {filteredBikes.map((bike) => (
+              <BikeCard key={bike.id} bike={bike} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16">
+            <h2 className="text-2xl font-semibold mb-2">No Results Found</h2>
+            <p className="text-muted-foreground">Try adjusting your search filters.</p>
+          </div>
+        )}
+      </div>
+      <CompareBar />
+    </>
+  );
+}

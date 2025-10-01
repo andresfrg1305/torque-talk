@@ -1,3 +1,159 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "panigale1",
+      "imageUrl": "https://images.unsplash.com/photo-1691858077598-b84f7b55c061?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzcG9ydCUyMG1vdG9yY3ljbGV8ZW58MHx8fHwxNzU5MzMwMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sport motorcycle"
+    },
+    {
+      "id": "panigale2",
+      "imageUrl": "https://images.unsplash.com/photo-1603465835214-099400dc6988?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwZW5naW5lfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle engine"
+    },
+    {
+      "id": "panigale3",
+      "imageUrl": "https://images.unsplash.com/photo-1758899063445-acaa710ac317?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle dashboard"
+    },
+    {
+      "id": "fatboy1",
+      "imageUrl": "https://images.unsplash.com/photo-1675868934032-0607db7734dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjcnVpc2VyJTIwbW90b3JjeWNsZXxlbnwwfHx8fDE3NTkyOTIxMDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cruiser motorcycle"
+    },
+    {
+      "id": "fatboy2",
+      "imageUrl": "https://images.unsplash.com/photo-1617372075668-3e596f79906b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3RvcmN5Y2xlJTIwY2hyb21lfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle chrome"
+    },
+    {
+      "id": "fatboy3",
+      "imageUrl": "https://images.unsplash.com/photo-1655413705688-b703bf95a9dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb3RvcmN5Y2xlJTIwZGV0YWlsfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle detail"
+    },
+    {
+      "id": "gs1",
+      "imageUrl": "https://images.unsplash.com/photo-1758550470748-eec232fa356f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhZHZlbnR1cmUlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc1OTMyNDg1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "adventure motorcycle"
+    },
+    {
+      "id": "gs2",
+      "imageUrl": "https://images.unsplash.com/photo-1669995036703-0bf993d260b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwbW91bnRhaW5zfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle mountains"
+    },
+    {
+      "id": "gs3",
+      "imageUrl": "https://images.unsplash.com/photo-1758550713886-1ba2390293af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb3RvcmN5Y2xlJTIwdHJhdmVsfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle travel"
+    },
+    {
+      "id": "z900_1",
+      "imageUrl": "https://images.unsplash.com/photo-1723720222378-0c7ab126b200?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuYWtlZCUyMG1vdG9yY3ljbGV8ZW58MHx8fHwxNzU5MzA4MDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "naked motorcycle"
+    },
+    {
+      "id": "z900_2",
+      "imageUrl": "https://images.unsplash.com/photo-1590257430942-7c609ed74caa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxncmVlbiUyMG1vdG9yY3ljbGV8ZW58MHx8fHwxNzU5MzMwMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green motorcycle"
+    },
+    {
+      "id": "z900_3",
+      "imageUrl": "https://images.unsplash.com/photo-1641262372787-999c8c57f2c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtb3RvcmN5Y2xlJTIwY2l0eXxlbnwwfHx8fDE3NTkyNzI3NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle city"
+    },
+    {
+      "id": "goldwing1",
+      "imageUrl": "https://images.unsplash.com/photo-1690924821089-252e912f9677?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0b3VyaW5nJTIwbW90b3JjeWNsZXxlbnwwfHx8fDE3NTkzMDgwNzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "touring motorcycle"
+    },
+    {
+      "id": "goldwing2",
+      "imageUrl": "https://images.unsplash.com/photo-1759001186046-8953f3899d7f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsdXh1cnklMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury motorcycle"
+    },
+    {
+      "id": "goldwing3",
+      "imageUrl": "https://images.unsplash.com/photo-1705242540559-f50e1ab6b249?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3RvcmN5Y2xlJTIwam91cm5leXxlbnwwfHx8fDE3NTkzMzAxNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle journey"
+    },
+    {
+      "id": "mt07_1",
+      "imageUrl": "https://images.unsplash.com/photo-1697484857648-ffc751fac9b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuYWtlZCUyMGJpa2V8ZW58MHx8fHwxNzU5MzMwMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "naked bike"
+    },
+    {
+      "id": "mt07_2",
+      "imageUrl": "https://images.unsplash.com/photo-1629059230846-f0f9687ed2a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibHVlJTIwbW90b3JjeWNsZXxlbnwwfHx8fDE3NTkzMzAxNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue motorcycle"
+    },
+    {
+      "id": "mt07_3",
+      "imageUrl": "https://images.unsplash.com/photo-1750900142272-b2c6f4867c79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dXJiYW4lMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "urban motorcycle"
+    },
+    {
+      "id": "hayabusa1",
+      "imageUrl": "https://images.unsplash.com/photo-1612947463159-4fa6ba30f602?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXN0JTIwbW90b3JjeWNsZXxlbnwwfHx8fDE3NTkzMzAxNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fast motorcycle"
+    },
+    {
+      "id": "hayabusa2",
+      "imageUrl": "https://images.unsplash.com/photo-1756728904482-d29687b9f2a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhZXJvZHluYW1pYyUyMG1vdG9yY3ljbGV8ZW58MHx8fHwxNzU5MzMwMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aerodynamic motorcycle"
+    },
+    {
+      "id": "hayabusa3",
+      "imageUrl": "https://images.unsplash.com/photo-1704993468813-d388396caefb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzcG9ydGJpa2UlMjBkZXRhaWx8ZW58MHx8fHwxNzU5MzMwMTY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sportbike detail"
+    },
+    {
+      "id": "superduke1",
+      "imageUrl": "https://images.unsplash.com/photo-1662251830200-237c23230ca0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhZ2dyZXNzaXZlJTIwbW90b3JjeWNsZXxlbnwwfHx8fDE3NTkzMzAxNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aggressive motorcycle"
+    },
+    {
+      "id": "superduke2",
+      "imageUrl": "https://images.unsplash.com/photo-1664462536663-030fbba21ad5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvcmFuZ2UlMjBtb3RvcmN5Y2xlfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "orange motorcycle"
+    },
+    {
+      "id": "superduke3",
+      "imageUrl": "https://images.unsplash.com/photo-1715471412849-7261bcd83ec4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdHJlZXRmaWdodGVyJTIwbW90b3JjeWNsZXxlbnwwfHx8fDE3NTkzMzAxNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "streetfighter motorcycle"
+    },
+    {
+      "id": "bonneville1",
+      "imageUrl": "https://images.unsplash.com/photo-1650667053713-f6c6328821a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2xhc3NpYyUyMG1vdG9yY3ljbGV8ZW58MHx8fHwxNzU5MzMwMTY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "classic motorcycle"
+    },
+    {
+      "id": "bonneville2",
+      "imageUrl": "https://images.unsplash.com/photo-1703355686189-8b8fea5f4396?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZXRybyUyMGJpa2V8ZW58MHx8fHwxNzU5MzMwMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "retro bike"
+    },
+    {
+      "id": "bonneville3",
+      "imageUrl": "https://images.unsplash.com/photo-1508349661974-9927dbd8399c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dmludGFnZSUyMG1vdG9yY3ljbGV8ZW58MHx8fHwxNzU5MzMwMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage motorcycle"
+    },
+    {
+      "id": "rsv4_1",
+      "imageUrl": "https://images.unsplash.com/photo-1753563820802-864bf72a81ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmFjaW5nJTIwbW90b3JjeWNsZXxlbnwwfHx8fDE3NTkzMTQ2NDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "racing motorcycle"
+    },
+    {
+      "id": "rsv4_2",
+      "imageUrl": "https://images.unsplash.com/photo-1753049408255-fa2a89ca3e0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpdGFsaWFuJTIwc3BvcnRiaWtlfGVufDB8fHx8MTc1OTMzMDE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "italian sportbike"
+    },
+    {
+      "id": "rsv4_3",
+      "imageUrl": "https://images.unsplash.com/photo-1686633663306-de94fccb9f27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0cmFjayUyMG1vdG9yY3ljbGV8ZW58MHx8fHwxNzU5MzMwMTY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "track motorcycle"
+    },
+    {
+      "id": "hero",
+      "imageUrl": "https://images.unsplash.com/photo-1550149550-33b46c745e03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwcmlkZXxlbnwwfHx8fDE3NTkzMzAxNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "motorcycle ride"
+    }
+  ]
 }
