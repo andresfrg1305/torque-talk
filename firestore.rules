@@ -1,0 +1,15 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permitir la lectura pública de la colección de motocicletas
+    match /motorcycles/{motorcycleId} {
+      allow read: if true;
+      allow write: if false; // Nadie puede escribir directamente desde el cliente
+    }
+    // Denegar el acceso a todas las demás colecciones por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
