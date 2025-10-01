@@ -4,7 +4,7 @@ export type Motorcycle = {
   model: string;
   year: number;
   engine_size: number;
-  type: 'Sport' | 'Cruiser' | 'Adventure' | 'Naked' | 'Touring';
+  type: 'Deportiva' | 'Cruiser' | 'Aventura' | 'Naked' | 'Turismo';
   specs: {
     power_hp: number;
     torque_nm: number;

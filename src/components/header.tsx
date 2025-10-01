@@ -7,8 +7,8 @@ import { Menu } from "lucide-react";
 
 export function Header() {
   const navItems = [
-    { href: "/", label: "Home" },
-    { href: "/bikes", label: "Bikes" },
+    { href: "/", label: "Inicio" },
+    { href: "/bikes", label: "Motos" },
   ];
 
   return (
@@ -39,7 +39,7 @@ export function Header() {
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
                   <Menu className="h-5 w-5" />
-                  <span className="sr-only">Toggle Menu</span>
+                  <span className="sr-only">Abrir Menú</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="pr-0">

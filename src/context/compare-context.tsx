@@ -19,8 +19,8 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   const addToCompare = (id: string) => {
     if (compareList.length >= 2) {
       toast({
-        title: "Limit Reached",
-        description: "You can only compare up to 2 motorcycles at a time.",
+        title: "Límite Alcanzado",
+        description: "Solo puedes comparar hasta 2 motocicletas a la vez.",
         variant: "destructive",
       });
       return;
@@ -50,7 +50,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
 export function useCompare() {
   const context = useContext(CompareContext);
   if (context === undefined) {
-    throw new Error("useCompare must be used within a CompareProvider");
+    throw new Error("useCompare debe ser usado dentro de un CompareProvider");
   }
   return context;
 }

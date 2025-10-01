@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
 
   if (!bike) {
     return {
-      title: "Not Found",
+      title: "No encontrado",
     };
   }
 
   return {
     title: `${bike.make} ${bike.model} | Torque Talk`,
-    description: `Details and specifications for the ${bike.year} ${bike.make} ${bike.model}.`,
+    description: `Detalles y especificaciones de la ${bike.year} ${bike.make} ${bike.model}.`,
   };
 }
 
@@ -49,10 +49,10 @@ export default function BikeDetailPage({ params }: { params: { id: string } }) {
     .filter(Boolean);
 
   const specItems = [
-    { label: "Power", value: `${bike.specs.power_hp} HP`, icon: specIcons.power_hp },
-    { label: "Torque", value: `${bike.specs.torque_nm} Nm`, icon: specIcons.torque_nm },
-    { label: "Weight (wet)", value: `${bike.specs.weight_kg} kg`, icon: specIcons.weight_kg },
-    { label: "Seat Height", value: `${bike.specs.seat_height_mm} mm`, icon: specIcons.seat_height_mm },
+    { label: "Potencia", value: `${bike.specs.power_hp} HP`, icon: specIcons.power_hp },
+    { label: "Par motor", value: `${bike.specs.torque_nm} Nm`, icon: specIcons.torque_nm },
+    { label: "Peso (húmedo)", value: `${bike.specs.weight_kg} kg`, icon: specIcons.weight_kg },
+    { label: "Altura del asiento", value: `${bike.specs.seat_height_mm} mm`, icon: specIcons.seat_height_mm },
   ];
 
   return (
@@ -66,7 +66,7 @@ export default function BikeDetailPage({ params }: { params: { id: string } }) {
                   <Card className="overflow-hidden">
                     <Image
                       src={image.imageUrl}
-                      alt={`${bike.make} ${bike.model} image ${index + 1}`}
+                      alt={`Imagen ${index + 1} de ${bike.make} ${bike.model}`}
                       width={800}
                       height={600}
                       className="w-full h-auto object-cover aspect-[4/3]"
@@ -90,7 +90,7 @@ export default function BikeDetailPage({ params }: { params: { id: string } }) {
             
             <Separator className="my-6" />
 
-            <h2 className="text-2xl font-semibold font-headline mb-4">Key Specs</h2>
+            <h2 className="text-2xl font-semibold font-headline mb-4">Especificaciones Clave</h2>
              <div className="grid grid-cols-2 gap-4">
                 {specItems.map(item => (
                     <div key={item.label} className="flex items-center gap-3 rounded-lg border bg-card p-3">

@@ -28,7 +28,7 @@ export function CompareBar() {
         >
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-4 flex-wrap">
-              <h3 className="text-sm font-semibold hidden sm:block">Compare:</h3>
+              <h3 className="text-sm font-semibold hidden sm:block">Comparar:</h3>
               {selectedBikes.map(bike => (
                 bike && <div key={bike.id} className="flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm">
                   <span>{bike.model}</span>
@@ -39,7 +39,7 @@ export function CompareBar() {
               ))}
                {Array.from({ length: 2 - selectedBikes.length }).map((_, i) => (
                 <div key={`placeholder-${i}`} className="hidden sm:block text-sm text-muted-foreground border border-dashed rounded-full px-3 py-1">
-                  Select a bike
+                  Selecciona una moto
                 </div>
                ))}
             </div>
@@ -50,7 +50,7 @@ export function CompareBar() {
                 >
                 <Link href={`/compare?bike1=${compareList[0]}&bike2=${compareList[1]}`}>
                     <GitCompareArrows className="mr-2 h-4 w-4" />
-                    Compare
+                    Comparar
                 </Link>
                 </Button>
                 <Button variant="ghost" size="icon" onClick={clearCompare}>

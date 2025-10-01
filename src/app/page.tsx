@@ -13,7 +13,7 @@ export default function Home() {
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
-            alt="A winding road"
+            alt="Una carretera sinuosa"
             fill
             className="object-cover"
             priority
@@ -23,17 +23,17 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         <div className="relative container mx-auto flex flex-col items-center justify-end h-full pb-16 md:pb-24 text-center">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4 font-headline text-foreground">
-            Your Next Ride Awaits
+            Tu Próxima Aventura te Espera
           </h1>
           <p className="max-w-3xl text-lg md:text-xl text-muted-foreground mb-8">
-            Discover the perfect motorcycle with AI-driven recommendations, detailed specs, and side-by-side comparisons.
+            Descubre la motocicleta perfecta con recomendaciones de IA, especificaciones detalladas y comparaciones lado a lado.
           </p>
           <div className="flex gap-4">
             <Button asChild size="lg">
-              <Link href="/bikes">Explore Models</Link>
+              <Link href="/bikes">Explorar Modelos</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="#recommend">Get Recommendation</a>
+              <a href="#recommend">Obtener Recomendación</a>
             </Button>
           </div>
         </div>

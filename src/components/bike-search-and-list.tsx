@@ -13,11 +13,11 @@ interface BikeSearchAndListProps {
   bikes: Motorcycle[];
 }
 
-const bikeTypes = ["All", "Sport", "Cruiser", "Adventure", "Naked", "Touring"];
+const bikeTypes = ["Todas", "Deportiva", "Cruiser", "Aventura", "Naked", "Turismo"];
 
 export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
   const [searchTerm, setSearchTerm] = useState("");
-  const [typeFilter, setTypeFilter] = useState("All");
+  const [typeFilter, setTypeFilter] = useState("Todas");
   const [yearFilter, setYearFilter] = useState<[number]>([2023]);
   const [engineSizeFilter, setEngineSizeFilter] = useState<[number]>([1500]);
 
@@ -31,7 +31,7 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
       const searchTermMatch =
         bike.make.toLowerCase().includes(searchTerm.toLowerCase()) ||
         bike.model.toLowerCase().includes(searchTerm.toLowerCase());
-      const typeMatch = typeFilter === "All" || bike.type === typeFilter;
+      const typeMatch = typeFilter === "Todas" || bike.type === typeFilter;
       const yearMatch = bike.year <= yearFilter[0];
       const engineMatch = bike.engine_size <= engineSizeFilter[0];
 
@@ -45,12 +45,12 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
         <div className="mb-8 p-6 rounded-lg border bg-card text-card-foreground shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
             <div className="lg:col-span-2">
-              <label htmlFor="search" className="block text-sm font-medium mb-2">Search Model or Make</label>
+              <label htmlFor="search" className="block text-sm font-medium mb-2">Buscar Modelo o Marca</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="search"
-                  placeholder="e.g., Panigale V4..."
+                  placeholder="ej., Panigale V4..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
@@ -58,10 +58,10 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
               </div>
             </div>
             <div>
-              <label htmlFor="type" className="block text-sm font-medium mb-2">Type</label>
+              <label htmlFor="type" className="block text-sm font-medium mb-2">Tipo</label>
               <Select value={typeFilter} onValueChange={setTypeFilter}>
                 <SelectTrigger id="type">
-                  <SelectValue placeholder="Select type" />
+                  <SelectValue placeholder="Selecciona un tipo" />
                 </SelectTrigger>
                 <SelectContent>
                   {bikeTypes.map(type => (
@@ -71,7 +71,7 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
               </Select>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2">Max Year: {yearFilter[0]}</label>
+              <label className="block text-sm font-medium mb-2">Año Máx: {yearFilter[0]}</label>
               <Slider
                 min={minYear}
                 max={maxYear}
@@ -81,7 +81,7 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
               />
             </div>
             <div className="lg:col-span-2">
-              <label className="block text-sm font-medium mb-2">Max Engine Size: {engineSizeFilter[0]}cc</label>
+              <label className="block text-sm font-medium mb-2">Cilindrada Máx: {engineSizeFilter[0]}cc</label>
               <Slider
                 min={minEngine}
                 max={maxEngine}
@@ -101,8 +101,8 @@ export function BikeSearchAndList({ bikes }: BikeSearchAndListProps) {
           </div>
         ) : (
           <div className="text-center py-16">
-            <h2 className="text-2xl font-semibold mb-2">No Results Found</h2>
-            <p className="text-muted-foreground">Try adjusting your search filters.</p>
+            <h2 className="text-2xl font-semibold mb-2">No se encontraron resultados</h2>
+            <p className="text-muted-foreground">Intenta ajustar tus filtros de búsqueda.</p>
           </div>
         )}
       </div>

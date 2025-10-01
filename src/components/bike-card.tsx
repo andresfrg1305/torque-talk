@@ -36,7 +36,7 @@ export function BikeCard({ bike }: BikeCardProps) {
                 checked={isChecked} 
                 onCheckedChange={handleCheckedChange}
             />
-            <Label htmlFor={`compare-${bike.id}`} className="text-xs">Compare</Label>
+            <Label htmlFor={`compare-${bike.id}`} className="text-xs">Comparar</Label>
         </div>
       </div>
       <Link href={`/bikes/${bike.id}`}>

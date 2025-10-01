@@ -33,9 +33,9 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const formSchema = z.object({
-  ridingStyle: z.string().min(1, { message: "Please select a riding style." }),
-  budget: z.coerce.number().min(1000, { message: "Budget must be at least $1000." }),
-  intendedUse: z.string().min(1, { message: "Please specify your intended use." }),
+  ridingStyle: z.string().min(1, { message: "Por favor selecciona un estilo de conducción." }),
+  budget: z.coerce.number().min(1000, { message: "El presupuesto debe ser de al menos $1000." }),
+  intendedUse: z.string().min(1, { message: "Por favor especifica el uso previsto." }),
 });
 
 type Recommendation = {
@@ -91,16 +91,16 @@ export function RecommendationForm() {
       } else {
         toast({
           variant: "destructive",
-          title: "No recommendations found",
-          description: "Our AI couldn't find a match. Please try different criteria.",
+          title: "No se encontraron recomendaciones",
+          description: "Nuestra IA no pudo encontrar una coincidencia. Por favor, intenta con criterios diferentes.",
         });
       }
     } catch (error) {
-      console.error("Error fetching recommendations:", error);
+      console.error("Error al obtener recomendaciones:", error);
       toast({
         variant: "destructive",
-        title: "An error occurred",
-        description: "Failed to get recommendations. Please try again later.",
+        title: "Ocurrió un error",
+        description: "No se pudieron obtener las recomendaciones. Por favor, inténtalo de nuevo más tarde.",
       });
     } finally {
       setIsLoading(false);
@@ -113,10 +113,10 @@ export function RecommendationForm() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 font-headline">
             <Sparkles className="text-primary w-6 h-6" />
-            Find Your Perfect Ride
+            Encuentra tu Moto Perfecta
           </CardTitle>
           <p className="text-muted-foreground">
-            Let our AI assistant recommend motorcycles based on your preferences.
+            Deja que nuestro asistente de IA te recomiende motocicletas según tus preferencias.
           </p>
         </CardHeader>
         <CardContent>
@@ -128,18 +128,18 @@ export function RecommendationForm() {
                   name="ridingStyle"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Riding Style</FormLabel>
+                      <FormLabel>Estilo de Conducción</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="e.g., Sport, Cruiser" />
+                            <SelectValue placeholder="ej., Deportiva, Cruiser" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="Sport">Sport</SelectItem>
-                          <SelectItem value="Touring">Touring</SelectItem>
+                          <SelectItem value="Sport">Deportiva</SelectItem>
+                          <SelectItem value="Touring">Turismo</SelectItem>
                           <SelectItem value="Cruiser">Cruiser</SelectItem>
-                          <SelectItem value="Adventure">Adventure</SelectItem>
+                          <SelectItem value="Adventure">Aventura</SelectItem>
                           <SelectItem value="Naked">Naked</SelectItem>
                           <SelectItem value="Off-road">Off-road</SelectItem>
                         </SelectContent>
@@ -153,9 +153,9 @@ export function RecommendationForm() {
                   name="budget"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Maximum Budget ($)</FormLabel>
+                      <FormLabel>Presupuesto Máximo ($)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="e.g., 15000" {...field} />
+                        <Input type="number" placeholder="ej., 15000" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -167,12 +167,12 @@ export function RecommendationForm() {
                 name="intendedUse"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Intended Use</FormLabel>
+                    <FormLabel>Uso Previsto</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., Daily commuting, weekend trips" {...field} />
+                      <Input placeholder="ej., Desplazamientos diarios, viajes de fin de semana" {...field} />
                     </FormControl>
                     <FormDescription>
-                      How do you plan to use your motorcycle?
+                      ¿Cómo planeas usar tu motocicleta?
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -184,7 +184,7 @@ export function RecommendationForm() {
                 ) : (
                   <Sparkles className="mr-2 h-4 w-4" />
                 )}
-                Get Recommendations
+                Obtener Recomendaciones
               </Button>
             </form>
           </Form>
@@ -194,13 +194,13 @@ export function RecommendationForm() {
       {isLoading && (
          <div className="mt-8 text-center">
             <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
-            <p className="mt-2 text-muted-foreground">Our AI is revving its engine...</p>
+            <p className="mt-2 text-muted-foreground">Nuestra IA está calentando motores...</p>
          </div>
       )}
 
       {recommendations.length > 0 && (
         <div className="mt-12">
-            <h2 className="text-3xl font-bold text-center mb-8 font-headline">Your AI-Powered Recommendations</h2>
+            <h2 className="text-3xl font-bold text-center mb-8 font-headline">Tus Recomendaciones con IA</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {recommendations.map(bike => (
                     <Link href={`/bikes/${bike.id}`} key={bike.id}>

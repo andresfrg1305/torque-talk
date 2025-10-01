@@ -7,7 +7,7 @@ export const motorcycles: Motorcycle[] = [
     model: 'Panigale V4',
     year: 2023,
     engine_size: 1103,
-    type: 'Sport',
+    type: 'Deportiva',
     specs: {
       power_hp: 215,
       torque_nm: 123,
@@ -15,7 +15,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 850,
     },
     image_ids: ['panigale1', 'panigale2', 'panigale3'],
-    description: 'The Panigale V4 is the essence of sport motorcycling, a bike that represents the pinnacle of performance and design, born from Ducati\'s racing DNA.',
+    description: 'La Panigale V4 es la esencia del motociclismo deportivo, una moto que representa la cima del rendimiento y el diseño, nacida del ADN de carreras de Ducati.',
   },
   {
     id: 'harley-davidson-fat-boy',
@@ -31,7 +31,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 675,
     },
     image_ids: ['fatboy1', 'fatboy2', 'fatboy3'],
-    description: 'The original fat custom icon, now with bright chrome finishes. The Fat Boy 114 is a steamroller of a machine that commands the road.',
+    description: 'El icono original de las custom "gordas", ahora con acabados en cromo brillante. La Fat Boy 114 es una apisonadora que domina la carretera.',
   },
   {
     id: 'bmw-r1250gs-adventure',
@@ -39,7 +39,7 @@ export const motorcycles: Motorcycle[] = [
     model: 'R 1250 GS Adventure',
     year: 2023,
     engine_size: 1254,
-    type: 'Adventure',
+    type: 'Aventura',
     specs: {
       power_hp: 136,
       torque_nm: 143,
@@ -47,7 +47,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 890,
     },
     image_ids: ['gs1', 'gs2', 'gs3'],
-    description: 'The queen of the touring enduro. It\'s just made for impassable routes, adverse conditions and the most remote destinations. Home is where the road ends.',
+    description: 'La reina de las enduro de turismo. Está hecha para rutas intransitables, condiciones adversas y los destinos más remotos. El hogar está donde termina el camino.',
   },
   {
     id: 'kawasaki-z900',
@@ -63,7 +63,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 820,
     },
     image_ids: ['z900_1', 'z900_2', 'z900_3'],
-    description: 'The Z900 features a 948cc liquid-cooled, in-line four-cylinder engine with a sublime balance of power and handling in a stripped-down, aggressive package.',
+    description: 'La Z900 cuenta con un motor de cuatro cilindros en línea y 948cc con refrigeración líquida, con un equilibrio sublime de potencia y manejo en un paquete minimalista y agresivo.',
   },
   {
     id: 'honda-gold-wing',
@@ -71,7 +71,7 @@ export const motorcycles: Motorcycle[] = [
     model: 'Gold Wing Tour',
     year: 2023,
     engine_size: 1833,
-    type: 'Touring',
+    type: 'Turismo',
     specs: {
       power_hp: 125,
       torque_nm: 170,
@@ -79,7 +79,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 745,
     },
     image_ids: ['goldwing1', 'goldwing2', 'goldwing3'],
-    description: 'The Honda Gold Wing is the gold standard of touring bikes, offering unparalleled comfort, technology, and a smooth, powerful flat-six engine.',
+    description: 'La Honda Gold Wing es el estándar de oro de las motos de turismo, ofreciendo un confort, tecnología y un motor de seis cilindros plano, suave y potente sin igual.',
   },
   {
     id: 'yamaha-mt07',
@@ -95,7 +95,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 805,
     },
     image_ids: ['mt07_1', 'mt07_2', 'mt07_3'],
-    description: 'With its characterful and torquey CP2 engine, compact and agile chassis and outstanding all-round versatility, it’s no surprise that the MT-07 is a best-seller.',
+    description: 'Con su característico y potente motor CP2, un chasis compacto y ágil y una versatilidad excepcional, no es de extrañar que la MT-07 sea un éxito de ventas.',
   },
   {
     id: 'suzuki-hayabusa',
@@ -103,7 +103,7 @@ export const motorcycles: Motorcycle[] = [
     model: 'Hayabusa',
     year: 2023,
     engine_size: 1340,
-    type: 'Sport',
+    type: 'Deportiva',
     specs: {
       power_hp: 188,
       torque_nm: 150,
@@ -111,7 +111,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 800,
     },
     image_ids: ['hayabusa1', 'hayabusa2', 'hayabusa3'],
-    description: 'The Suzuki Hayabusa is an ultimate sportbike, renowned for its muscular performance and aerodynamic styling. It remains an icon of speed and power.',
+    description: 'La Suzuki Hayabusa es una superbike definitiva, famosa por su rendimiento musculoso y su estilo aerodinámico. Sigue siendo un icono de velocidad y potencia.',
   },
   {
     id: 'ktm-1290-super-duke-r',
@@ -127,7 +127,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 835,
     },
     image_ids: ['superduke1', 'superduke2', 'superduke3'],
-    description: 'Known as "The Beast", the KTM 1290 Super Duke R Evo delivers raw, untamed power with exceptional precision and semi-active suspension technology.',
+    description: 'Conocida como "La Bestia", la KTM 1290 Super Duke R Evo ofrece una potencia bruta e indomable con una precisión excepcional y tecnología de suspensión semiactiva.',
   },
   {
     id: 'triumph-bonneville-t120',
@@ -143,7 +143,7 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 790,
     },
     image_ids: ['bonneville1', 'bonneville2', 'bonneville3'],
-    description: 'The definitive British motorcycle icon, the Bonneville T120 combines timeless style with modern performance and handling.',
+    description: 'El icono definitivo de la motocicleta británica, la Bonneville T120 combina un estilo atemporal con un rendimiento y manejo modernos.',
   },
   {
     id: 'aprilia-rsv4-factory',
@@ -151,7 +151,7 @@ export const motorcycles: Motorcycle[] = [
     model: 'RSV4 Factory',
     year: 2023,
     engine_size: 1099,
-    type: 'Sport',
+    type: 'Deportiva',
     specs: {
       power_hp: 217,
       torque_nm: 125,
@@ -159,6 +159,6 @@ export const motorcycles: Motorcycle[] = [
       seat_height_mm: 845,
     },
     image_ids: ['rsv4_1', 'rsv4_2', 'rsv4_3'],
-    description: 'Born on the track and built for the road, the RSV4 Factory is a superbike masterpiece, offering unrivaled performance and cutting-edge electronics.',
+    description: 'Nacida en la pista y construida para la carretera, la RSV4 Factory es una obra maestra de superbike, que ofrece un rendimiento sin igual y una electrónica de vanguardia.',
   },
 ];

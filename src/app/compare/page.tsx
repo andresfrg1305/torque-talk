@@ -7,8 +7,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "Compare Bikes | Torque Talk",
-  description: "Compare two motorcycle models side-by-side.",
+  title: "Comparar Motos | Torque Talk",
+  description: "Compara dos modelos de motocicleta lado a lado.",
 };
 
 export default function ComparePage({
@@ -22,10 +22,10 @@ export default function ComparePage({
   if (typeof bike1Id !== 'string' || typeof bike2Id !== 'string') {
     return (
         <div className="container mx-auto px-4 py-16 text-center">
-            <h1 className="text-3xl font-bold mb-4 font-headline">Invalid Comparison</h1>
-            <p className="text-muted-foreground mb-6">Please select two bikes to compare from the bikes page.</p>
+            <h1 className="text-3xl font-bold mb-4 font-headline">Comparación Inválida</h1>
+            <p className="text-muted-foreground mb-6">Por favor, selecciona dos motos para comparar desde la página de motos.</p>
             <Button asChild>
-                <Link href="/bikes">Back to Bikes</Link>
+                <Link href="/bikes">Volver a Motos</Link>
             </Button>
         </div>
     );
@@ -40,7 +40,7 @@ export default function ComparePage({
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-4xl font-bold text-center mb-2 font-headline">Model Comparison</h1>
+      <h1 className="text-4xl font-bold text-center mb-2 font-headline">Comparación de Modelos</h1>
       <p className="text-lg text-muted-foreground text-center mb-8">
         {bike1.model} vs. {bike2.model}
       </p>

@@ -9,9 +9,9 @@ interface ComparisonTableProps {
   bike2: Motorcycle;
 }
 
-function SpecRow({ label, value1, value2, highlight }: { label: string; value1: string | number; value2: string | number, highlight?: 'higher' | 'lower' }) {
-    const num1 = typeof value1 === 'string' ? parseFloat(value1) : value1;
-    const num2 = typeof value2 === 'string' ? parseFloat(value2) : value2;
+function SpecRow({ label, value1, value2, highlight }: { label: string; value1: string | number | React.ReactNode; value2: string | number | React.ReactNode, highlight?: 'higher' | 'lower' }) {
+    const num1 = typeof value1 === 'string' ? parseFloat(value1) : typeof value1 === 'number' ? value1 : NaN;
+    const num2 = typeof value2 === 'string' ? parseFloat(value2) : typeof value2 === 'number' ? value2 : NaN;
     
     const isHighlightable = highlight && !isNaN(num1) && !isNaN(num2);
     const highlight1 = isHighlightable && (highlight === 'higher' ? num1 > num2 : num1 < num2);
@@ -34,7 +34,7 @@ export function ComparisonTable({ bike1, bike2 }: ComparisonTableProps) {
     <Table className="border rounded-lg">
       <TableHeader>
         <TableRow>
-          <TableHead className="w-1/4">Feature</TableHead>
+          <TableHead className="w-1/4">Característica</TableHead>
           <TableHead className="w-3/8 text-center">{bike1.make} {bike1.model}</TableHead>
           <TableHead className="w-3/8 text-center">{bike2.make} {bike2.model}</TableHead>
         </TableRow>
@@ -53,17 +53,17 @@ export function ComparisonTable({ bike1, bike2 }: ComparisonTableProps) {
             )}
           </TableCell>
         </TableRow>
-        <SpecRow label="Make" value1={bike1.make} value2={bike2.make} />
-        <SpecRow label="Model" value1={bike1.model} value2={bike2.model} />
-        <SpecRow label="Year" value1={bike1.year} value2={bike2.year} highlight="higher" />
-        <SpecRow label="Type" value1={<Badge variant="outline">{bike1.type}</Badge>} value2={<Badge variant="outline">{bike2.type}</Badge>} />
-        <TableRow><TableCell colSpan={3} className="font-bold text-lg bg-secondary/50 font-headline">Engine</TableCell></TableRow>
-        <SpecRow label="Engine Size (cc)" value1={bike1.engine_size} value2={bike2.engine_size} highlight="higher" />
-        <SpecRow label="Power (HP)" value1={bike1.specs.power_hp} value2={bike2.specs.power_hp} highlight="higher" />
-        <SpecRow label="Torque (Nm)" value1={bike1.specs.torque_nm} value2={bike2.specs.torque_nm} highlight="higher" />
-        <TableRow><TableCell colSpan={3} className="font-bold text-lg bg-secondary/50 font-headline">Dimensions</TableCell></TableRow>
-        <SpecRow label="Weight (wet, kg)" value1={bike1.specs.weight_kg} value2={bike2.specs.weight_kg} highlight="lower" />
-        <SpecRow label="Seat Height (mm)" value1={bike1.specs.seat_height_mm} value2={bike2.specs.seat_height_mm} highlight="lower" />
+        <SpecRow label="Marca" value1={bike1.make} value2={bike2.make} />
+        <SpecRow label="Modelo" value1={bike1.model} value2={bike2.model} />
+        <SpecRow label="Año" value1={bike1.year} value2={bike2.year} highlight="higher" />
+        <SpecRow label="Tipo" value1={<Badge variant="outline">{bike1.type}</Badge>} value2={<Badge variant="outline">{bike2.type}</Badge>} />
+        <TableRow><TableCell colSpan={3} className="font-bold text-lg bg-secondary/50 font-headline">Motor</TableCell></TableRow>
+        <SpecRow label="Cilindrada (cc)" value1={bike1.engine_size} value2={bike2.engine_size} highlight="higher" />
+        <SpecRow label="Potencia (HP)" value1={bike1.specs.power_hp} value2={bike2.specs.power_hp} highlight="higher" />
+        <SpecRow label="Par Motor (Nm)" value1={bike1.specs.torque_nm} value2={bike2.specs.torque_nm} highlight="higher" />
+        <TableRow><TableCell colSpan={3} className="font-bold text-lg bg-secondary/50 font-headline">Dimensiones</TableCell></TableRow>
+        <SpecRow label="Peso (húmedo, kg)" value1={bike1.specs.weight_kg} value2={bike2.specs.weight_kg} highlight="lower" />
+        <SpecRow label="Altura del Asiento (mm)" value1={bike1.specs.seat_height_mm} value2={bike2.specs.seat_height_mm} highlight="lower" />
       </TableBody>
     </Table>
   );
