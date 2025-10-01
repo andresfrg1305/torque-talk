@@ -2,7 +2,7 @@
 
 import { db } from '@/lib/firebase';
 import { motorcyclesSeedData } from '@/lib/seed-data';
-import { collection, writeBatch, getDocs, query, limit, doc } from 'firebase/firestore';
+import { collection, writeBatch, doc } from 'firebase/firestore';
 import { invalidateMotorcycleCache } from '@/lib/motorcycles';
 
 export async function seedDatabase() {
