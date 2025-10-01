@@ -1,9 +1,9 @@
-import { RecommendationForm } from "@/components/recommendation-form";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
+import { ContactForm } from "@/components/contact-form";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero");
@@ -27,22 +27,22 @@ export default function Home() {
             Tu Próxima Aventura te Espera
           </h1>
           <p className="max-w-3xl text-lg md:text-xl text-muted-foreground mb-8">
-            Descubre la motocicleta perfecta con recomendaciones de IA, especificaciones detalladas y comparaciones lado a lado.
+            Explora nuestra colección de motocicletas, compara especificaciones y encuentra la moto de tus sueños.
           </p>
           <div className="flex gap-4">
             <Button asChild size="lg">
               <Link href="/bikes">Explorar Modelos</Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href="#recommend">Obtener Recomendación</a>
+             <Button asChild size="lg" variant="outline">
+              <a href="#contact">Contáctanos</a>
             </Button>
           </div>
         </div>
       </section>
 
-      <section id="recommend" className="w-full py-16 md:py-24 bg-background">
+      <section id="contact" className="w-full py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
-          <RecommendationForm />
+          <ContactForm />
         </div>
       </section>
       
